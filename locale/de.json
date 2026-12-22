@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Server-Manager",
+    "description": "Fügt der Seitenleiste von DeepSeek Harness einen Server-Manager hinzu. Speichern Sie Remote-Server über SSH, prüfen Sie deren Zustand, inspizieren Sie Anwendungen, führen Sie Aktionen nach Bestätigung aus, verfolgen Sie ein Betriebsprüfprotokoll und nutzen Sie KI-Chats sowie einen isolierten Server-Operations-Subagenten. Passwörter liegen im Harness-Anmeldeinformationsspeicher, nie in der Konfiguration."
+  }
+}

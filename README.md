@@ -23,6 +23,18 @@ npm test
 
 `npm test` runs `tests/run.mjs`, which executes all nine suites (unit, route, and UI-shim tests). The exit code is non-zero when any suite fails.
 
+## Localization
+
+The interface follows the DSH language preference (Settings → General). UI copy is translated for all eight languages shipped by `@deepseek-ai/dsh-client-locale`: English (`en`), Simplified Chinese (`zh`), Japanese (`ja`), Spanish (`es`), French (`fr`), German (`de`), Russian (`ru`), and Brazilian Portuguese (`pt`). Plugin title/description metadata is localized in `locale/<id>.json`; runtime messages live in `locale/messages/<id>.json` and are inlined into `client.js`.
+
+To translate or improve a locale:
+
+1. Edit `locale/messages/<id>.json` — keep every key from `en.json` and every `{placeholder}` unchanged.
+2. Update `locale/<id>.json` for the plugin title and description.
+3. Run `npm run i18n:build`, then `npm test` (`npm run i18n:check` validates the dictionary without rewriting `client.js`).
+
+`scripts/i18n-build.mjs` regenerates the `// @i18n:start … // @i18n:end` block in `client.js`; `zh-CN` and `zh-TW` remain aliases of `zh`. Locales without a dictionary fall back to English.
+
 ## License
 
 **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It grants MIT-style permissions to use, modify, distribute and sell the work, **except** to Anthropic, PBC, its affiliates, and parties acting for them (Section 2 of the license). MITNC-1.0 is a source-available license, not OSI-approved open source. Contributions are accepted under the same license; no CLA is required (see [CONTRIBUTING.md](CONTRIBUTING.md)). This is a community plugin, not an official DeepSeek plugin. It is not security-audited and runs commands on your servers with the credentials you grant it.

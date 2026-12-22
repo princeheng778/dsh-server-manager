@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Administrador de servidores",
+    "description": "Añade una entrada «Administrador de servidores» a la barra lateral de DeepSeek Harness. Guarda servidores remotos por SSH, consulta su salud, inspecciona aplicaciones, ejecuta acciones con confirmación, registra una auditoría de operaciones y ofrece chat de operaciones con IA y un subagente de operaciones aislado. Las contraseñas se guardan en el almacén de credenciales de Harness, nunca en la configuración."
+  }
+}

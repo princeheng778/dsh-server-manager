@@ -1,6 +1,6 @@
 {
   "name": "dsh-server-manager",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A DeepSeek Harness plugin: a Server manager panel that connects to remote servers over SSH, reports their health, and runs management commands.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "princeheng778 (https://github.com/princeheng778)",
@@ -34,7 +34,9 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "i18n:build": "node scripts/i18n-build.mjs",
+    "i18n:check": "node scripts/i18n-build.mjs --check"
   },
   "engines": {
     "dsh": "^0.3.0-rc.4"

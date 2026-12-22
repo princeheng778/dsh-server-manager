@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gestionnaire de serveurs",
+    "description": "Ajoute une entrée « Gestionnaire de serveurs » dans la barre latérale de DeepSeek Harness. Enregistrez des serveurs distants via SSH, consultez leur état, inspectez les applications, exécutez des actions après confirmation, suivez un journal d’audit, discutez avec l’IA et déléguez à un sous-agent d’exploitation isolé. Les mots de passe restent dans le magasin d’identifiants de Harness, jamais dans la configuration."
+  }
+}

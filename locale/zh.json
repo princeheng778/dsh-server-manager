@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "服务器管理",
-    "description": "在侧栏增加「服务器管理」入口。可以保存远程服务器（私钥、SSH Agent 或密码认证），查看运行状态（运行时长、负载、CPU、内存、磁盘），执行一次应用巡检并生成看板（列出服务与容器（按系统自带 / 用户应用分类，依据单元所属软件包与安装时间，可手动改判）、各自 CPU/内存、systemd/Compose/cron 维护命令、防火墙规则与监听端口，提供 AI 运维对话（基于巡检事实多轮问答，可经确认在对话中执行巡检、应用操作与命令），并可对应用执行启动/停止/重启/重载/升级、与每个应用单独对话（同样先确认后执行，但仅限该应用的可用操作；上下文互相隔离）），并打开交互式 shell——它驱动真实的远端伪终端，支持键盘与输入法输入、彩色输出和全屏程序。服务器列表保存在插件自身的配置中，密码写入 DSH 凭证库，不会写进配置文件。面板调用本机已安装的 ssh 客户端，因此主机指纹信任、ssh_config、Agent 身份和 ProxyJump 的行为与命令行一致。密码登录还需要 sshpass（Linux/macOS）或 PuTTY 的 plink（Windows），否则请使用私钥登录。巡检为只读、不需要 sudo；应用操作需要免密 sudo（或 docker 组权限），被拒绝时会显示服务器返回的错误。最近一次巡检与 AI 分析缓存在插件进程内，切换面板或刷新页面后仍可恢复；终端暂不支持鼠标上报、文本选中与拖动改尺寸。 另外声明专用的 server-ops 代理预设与 server_ops 委派工具：主 Agent 将服务器巡检、应用操作、部署与升级委派给该子 Agent，子 Agent 通过 server_list、server_inspect、server_app_action、server_exec 四个工具调用同一套操作；stop/restart/reload/upgrade 与 server_exec 执行前需要用户一次性审批。巡检记录、AI 分析与手动分类持久化在 ~/.dsh/server-manager 下。"
+    "description": "在 DeepSeek Harness 侧栏增加「服务器管理」入口。通过 SSH 保存远程服务器、查看健康状态、巡检应用、确认后执行操作、查看操作留痕，并使用 AI 运维对话与受工具白名单约束的服务器运维子 Agent。密码保存在 Harness 凭证库，不写入配置。"
   }
 }

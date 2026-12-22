@@ -307,15 +307,28 @@ const inspectCheckCodes = [
   'time.ntp', 'time.ntp-ok', 'time.ntp-unknown',
 ]
 for (const code of inspectCheckCodes) usedKeys.push(`inspect.check.${code}`)
-for (const locale of ['en', 'zh']) {
+const shippedLocales = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt']
+const placeholdersOf = (value) => [...String(value).matchAll(/\{[A-Za-z0-9_]+\}/g)].map((match) => match[0]).sort().join(',')
+for (const locale of shippedLocales) {
   const dict = dictionaries.dicts[locale]
+  assert.ok(dict, `the ${locale} dictionary is registered`)
   for (const key of usedKeys) {
     assert.ok(typeof dict[key] === 'string' && dict[key].length > 0, `${locale} is missing "${key}"`)
   }
 }
 const enKeys = new Set(Object.keys(dictionaries.dicts.en))
-const zhKeys = new Set(Object.keys(dictionaries.dicts.zh))
-assert.deepEqual([...enKeys].sort(), [...zhKeys].sort(), 'en and zh dictionaries describe the same keys')
+for (const locale of shippedLocales) {
+  const keys = Object.keys(dictionaries.dicts[locale])
+  assert.deepEqual([...keys].sort(), [...enKeys].sort(), `${locale} describes the same keys as en`)
+  for (const key of enKeys) {
+    assert.equal(placeholdersOf(dictionaries.dicts[locale][key]), placeholdersOf(dictionaries.dicts.en[key]), `${locale} keeps the placeholders of "${key}"`)
+  }
+}
+for (const locale of shippedLocales) {
+  const meta = JSON.parse(await readFile(new URL(`../locale/${locale}.json`, import.meta.url), 'utf8'))
+  assert.ok(typeof meta.meta?.title === 'string' && meta.meta.title.length > 0, `${locale} has a plugin title`)
+  assert.ok(typeof meta.meta?.description === 'string' && meta.meta.description.length > 0, `${locale} has a plugin description`)
+}
 
 // ------------------------------------------- password is never cleared by edit
 /** Find the first element in a raw tree whose predicate matches. */
