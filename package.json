@@ -1,0 +1,58 @@
+{
+  "name": "dsh-server-manager",
+  "version": "1.0.0",
+  "description": "A DeepSeek Harness plugin: a Server manager panel that connects to remote servers over SSH, reports their health, and runs management commands.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "princeheng",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "ssh",
+    "server-management"
+  ],
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./tools": "./tools.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "tools.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "presets",
+    "delegation.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/server-ops.patch.yml",
+        "./delegation.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

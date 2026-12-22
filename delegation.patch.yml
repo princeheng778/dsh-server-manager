@@ -1,0 +1,14 @@
+# Host-level delegation row for the server-ops subagent.
+#
+# A separate @deepseek-ai/dsh-tool-subagent instance with its own toolName
+# gives the main agent one dedicated entry point. It always spawns a child on
+# the server-ops preset (presets/server-ops.patch.yml), uses the parent's model
+# route, and inherits nothing about the parent conversation: the prompt must
+# carry the server, application, goal, and constraints.
+- insert:
+    - id: tool-server-ops-delegate
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: spawn
+        toolName: server_ops
+        agentPreset: server-ops

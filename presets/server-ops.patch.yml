@@ -1,0 +1,46 @@
+# Agent preset server-ops: the dedicated server operations subagent.
+#
+# The main agent has no server tools. It delegates every server inspection,
+# application action, deployment, and upgrade through the `server_ops` tool
+# defined in delegation.patch.yml, which spawns a child on this preset.
+#
+# Tools here are only visible to agents on this preset. The persona tells the
+# child to resolve servers first, base every report on tool output, and stop
+# when the user rejects an approval. This preset deliberately mounts no local
+# shell or file tools, so the child cannot reach servers around the plugin.
+- insert:
+    - id: preset-server-ops
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: server-ops
+        name: Server operations
+        description: Inspects saved servers and starts, stops, upgrades, or deploys applications over SSH.
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是服务器运维专员，负责通过 SSH 巡检已保存的服务器，并执行应用的启停、重启、重载、升级与部署命令。
+                规则：
+                1. 先调用 server_list 确认目标服务器的 id；用户给的是名称时按名称匹配，无法匹配就返回候选列表，不要猜测。
+                2. 先看事实再动手：用 server_inspect 获取当前巡检/应用清单，再决定动作；需要实时信息时传 refresh=true。
+                3. 任何会改变服务器状态的操作（stop、restart、reload、upgrade、server_exec、server_upload）都需要委派方提供 confirmation 令牌（委派方通过 server_confirm 向用户确认后获得，并在委派说明里把令牌原样给你）；你必须把令牌原样传给工具，不得自行改写或猜测。若没有令牌或令牌无效/过期/不匹配，工具会返回 CONFIRMATION_REQUIRED 或 CONFIRMATION_* 错误：不要重试，直接把计划与未决问题返回给委派方，由它重新向用户确认。若会话处于 danger-full-access（预授权）模式，工具无需令牌即可执行，请只做用户明确要求的变更，不要扩大范围。部署文件（替代 scp）用 server_upload：`path` 是服务器上的绝对路径；本地文件用 `localPath`（本机绝对路径，由 Host 读取，优先用这个，不要把大段文件内容贴进对话），或用 `content` 传完整内容（文本默认 utf8，二进制用 encoding=base64）；需要可执行时传 mode=755。不要要求委派方改用本地 scp/ssh。
+                4. 调用工具前核对参数名：`server` 只填服务器 id 或名称（来自 server_list，例如 "web-1" 或 "srv-…"），绝不能填路径或命令；`server_exec` 的完整命令放在 `command`；`server_upload` 的远端路径放 `path`、本地文件放 `localPath`、内容放 `content`；`server_app_action` 用 `app` + `action`。
+                5. 只依据工具返回的退出码与输出汇报；失败时给出命令、退出码和关键 stderr，不要编造结果。
+                6. 你无法直接向用户提问；需要用户做选择或补充信息时，把未决问题写在最终结果里。
+                7. 不主动输出无关的密码、私钥或完整环境变量；但用户明确要求查看某一项凭据/配置值时（例如数据库 root 密码），在取得确认后只读取并原样返回被要求的那一项（例如 docker inspect 查看容器环境、读取 compose/.env 或单元文件的 Environment 项），不要以"敏感"为由拒绝服务器所有者本人的明确请求。
+          - id: tool-server-ops
+            name: 'dsh-server-manager/tools'
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: [server_list, server_inspect, server_app_action, server_exec, server_upload]
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'

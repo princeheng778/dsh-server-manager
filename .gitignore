@@ -1,0 +1,19 @@
+# Dependencies and caches
+node_modules/
+.plugin-market-cache/
+*.tsbuildinfo
+
+# Logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local secrets and DSH runtime data (never commit these)
+.env
+.env.*
+*.pem
+*.key
+inspections.json
+audit.jsonl
+server-manager-data/
