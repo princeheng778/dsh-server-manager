@@ -9,7 +9,7 @@ Adds a **Server manager** entry to the DSH sidebar. The panel saves remote serve
 Requirements: DeepSeek Harness **0.3.0-rc.4 or newer within 0.3.x** and a local `ssh` client (`sshpass` or PuTTY `plink` only for password-auth servers).
 
 - From npm (once published): `dsh plugin add dsh-server-manager` (or `dsh plugin --profile <name> add dsh-server-manager`).
-- From a GitHub checkout: `dsh plugin add git+https://github.com/<owner>/dsh-server-manager.git` (replace `<owner>` with the repository owner), or add the local directory through **Plugins → Add plugin**.
+- From a GitHub checkout: `dsh plugin add git+https://github.com/princeheng778/dsh-server-manager.git` (or use your own fork URL), or add the local directory through **Plugins → Add plugin**.
 
 The bundle adds the **Server manager** sidebar entry, the five `server_*` tools, the `server_ops` delegation tool, and the `server-ops` agent preset. See [Where the data lives](#where-the-data-lives) for what is stored and where.
 
