@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Gerenciador de servidores",
-    "description": "Adiciona o Gerenciador de servidores à barra lateral do DeepSeek Harness. Salve servidores remotos por SSH, verifique a integridade, inspecione aplicativos, execute ações com confirmação, consulte a trilha de auditoria de operações e conte com chat com IA e um subagente isolado de operações. As senhas ficam no cofre de credenciais do Harness, nunca na configuração."
+    "description": "Adiciona o Gerenciador de servidores à barra lateral do DeepSeek Harness. Salve servidores remotos por SSH, verifique a integridade, inspecione aplicativos, execute ações com confirmação, consulte a trilha de auditoria de operações e conte com chat com IA e um subagente isolado de operações. As senhas ficam no cofre de credenciais do Harness, nunca na configuração.",
+    "detail": "docs/DETAIL.md"
   }
 }

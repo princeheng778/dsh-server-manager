@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务器管理 — DeepSeek Harness 插件</title>
+<meta name="description" content="在 DeepSeek Harness 里通过 SSH 管理远程服务器：健康巡检、应用分类看板、确认后执行的操作、操作留痕、AI 运维对话和受白名单约束的运维子 Agent。">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1018;
+    --panel: #111a29;
+    --panel-2: #16233a;
+    --border: #273850;
+    --text: #edf3fc;
+    --muted: #9aadc7;
+    --dim: #6f84a1;
+    --blue: #5c9aff;
+    --green: #3fb984;
+    --amber: #f5b54d;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(79, 140, 255, .20), transparent 65%),
+      radial-gradient(800px 480px at 0% 20%, rgba(63, 185, 132, .10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .2px; }
+  .brand img { width: 38px; height: 38px; border-radius: 10px; }
+  .brand small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; line-height: 1.3; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .hero { padding: 54px 0 34px; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 44px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 13px; background: rgba(17, 26, 41, .7); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(63, 185, 132, .8); }
+  h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.16; letter-spacing: -.5px; margin: 20px 0 14px; }
+  h1 .grad { background: linear-gradient(90deg, #8bb5ff, #57d4ad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 540px; margin: 0 0 24px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 650; font-size: 15px; border: 1px solid transparent; }
+  .btn.primary { background: linear-gradient(135deg, #4f8cff, #2e74f0); color: #fff; box-shadow: 0 8px 26px rgba(54, 121, 255, .28); }
+  .btn.ghost { background: rgba(18, 29, 46, .8); border-color: var(--border); color: var(--text); }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .install { display: flex; align-items: center; gap: 10px; background: #0d1625; border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; font: 14px/1.4 Consolas, "SF Mono", ui-monospace, monospace; color: #cfe0fb; overflow-x: auto; }
+  .install .prompt { color: var(--green); user-select: none; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pill { font-size: 12px; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; background: rgba(18, 29, 46, .55); }
+  .hero-art { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 22px 60px rgba(0, 0, 0, .38); background: #0d1522; }
+  .hero-art img, .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 42px 0; }
+  .section-head { margin-bottom: 20px; }
+  .kicker { color: var(--blue); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin: 0 0 6px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.25; margin: 0 0 8px; letter-spacing: -.2px; }
+  .section-head p { color: var(--muted); margin: 0; max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { background: linear-gradient(180deg, rgba(22, 35, 58, .82), rgba(14, 24, 40, .85)); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card .ico { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; background: rgba(79, 140, 255, .14); border: 1px solid rgba(79, 140, 255, .35); color: #9ec1ff; }
+  .card h3 { font-size: 16px; margin: 0 0 6px; }
+  .card p { color: var(--muted); font-size: 14px; margin: 0; }
+  .shot { margin: 8px 0 0; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #0d1522; box-shadow: 0 18px 50px rgba(0, 0, 0, .32); }
+  .shot figcaption { color: var(--dim); font-size: 13px; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  .steps li { counter-increment: step; position: relative; padding: 0 0 18px 44px; color: var(--muted); }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #cfe0fb; background: #182a45; border: 1px solid #2e466a; }
+  .steps strong { color: var(--text); display: block; margin-bottom: 2px; }
+  code.inline { font: 13px/1.4 Consolas, ui-monospace, monospace; background: #0d1625; border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; color: #cfe0fb; }
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  .table th, .table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .table th { color: var(--muted); font-weight: 600; width: 190px; }
+  .table td { color: var(--muted); }
+  .table td strong { color: var(--text); }
+  .lic { background: #0e1828; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; color: var(--muted); font-size: 14px; }
+  footer { padding: 34px 0 48px; color: var(--dim); font-size: 13px; border-top: 1px solid rgba(39, 56, 80, .7); margin-top: 20px; }
+  footer .footrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 26px; gap: 28px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+    .lead { font-size: 16px; }
+    .install { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand">
+      <img src="assets/icon-180.png" alt="Server manager icon">
+      <div>Server manager<small>DeepSeek Harness 插件</small></div>
+    </div>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#screenshots">界面</a>
+      <a href="#quickstart">快速开始</a>
+      <a href="#security">安全与许可</a>
+      <a href="https://github.com/princeheng778/dsh-server-manager">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="介绍">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> DeepSeek Harness 社区插件 · v1.2.0</span>
+        <h1>把远程服务器，<br><span class="grad">搬进 DSH 侧栏。</span></h1>
+        <p class="lead">通过 SSH 连接、巡检并管理你的服务器。看清应用与端口，确认后再执行操作，全程留下审计记录；还能让 AI 运维对话和受工具白名单约束的运维子 Agent 帮你处理日常琐事。</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.npmjs.com/package/dsh-server-manager">在 npm 查看 ↗</a>
+          <a class="btn ghost" href="https://github.com/princeheng778/dsh-server-manager">GitHub 仓库 ↗</a>
+          <a class="btn ghost" href="#quickstart">快速开始</a>
+        </div>
+        <div class="install" role="group" aria-label="安装命令">
+          <span class="prompt">$</span><span>dsh plugin add dsh-server-manager</span>
+        </div>
+        <div class="pills" aria-label="特性标签">
+          <span class="pill">SSH 密码 / 私钥 / Agent</span>
+          <span class="pill">巡检看板</span>
+          <span class="pill">确认后执行</span>
+          <span class="pill">操作留痕</span>
+          <span class="pill">AI 运维对话</span>
+          <span class="pill">8 种界面语言</span>
+          <span class="pill">MITNC-1.0</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/server-list.png" alt="Server manager 在 DeepSeek Harness 中的服务器列表界面：演示服务器与演示云主机">
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <p class="kicker">Features</p>
+        <h2>不只是 SSH 终端，是一套服务器运维台</h2>
+        <p>从“连得上”到“看得懂、改得稳、查得到”。</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">▤</div><h3>多服务器管理</h3><p>保存名称、主机、端口、登录用户、认证方式与备注；支持密码、私钥和 SSH Agent，复用本机 ssh/ssh_config/ProxyJump。</p></div>
+        <div class="card"><div class="ico">◔</div><h3>健康状态</h3><p>运行时长、负载、CPU、内存、磁盘、挂载与已登录用户；无需登录服务器即可在面板查看指标卡片与磁盘占用条。</p></div>
+        <div class="card"><div class="ico">▦</div><h3>应用巡检看板</h3><p>一次只读巡检发现 systemd 服务与 Docker 容器，自动分为用户应用 / 系统组件 / 系统服务，并展示 CPU、内存、维护命令与可用操作。</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>确认后执行</h3><p>启动、停止、重启、重载、升级应用，或运行指定命令；执行前展示精确命令，允许后才在服务器上生效。支持一次性的所有权衡与操作留痕。</p></div>
+        <div class="card"><div class="ico">☰</div><h3>操作留痕</h3><p>面板按钮、对话、AI 运维对话和子 Agent 的每次修改都写入审计记录；应用记录归入对应应用面板，服务器级记录留在总看板。</p></div>
+        <div class="card"><div class="ico">✦</div><h3>AI 运维对话</h3><p>基于巡检事实多轮问答；模型可以建议应用操作、只读查询或命令，但必须经过确认才执行，结果与后续解释都会留在对话里。</p></div>
+        <div class="card"><div class="ico">◈</div><h3>按应用隔离的 AI 对话</h3><p>每个应用有独立会话与上下文，只能提出该应用自己的操作或只读配置查询；跨应用与任意 shell 命令会被拒绝。</p></div>
+        <div class="card"><div class="ico">◇</div><h3>受保护的运维子 Agent</h3><p>声明专用的 server-ops 预设与 server_ops 委派工具；子 Agent 只能使用 5 个服务器工具，不能读本地文件、开终端或调用其他全局工具，所有变更仍走确认与审计。</p></div>
+        <div class="card"><div class="ico">⌘</div><h3>内置交互式终端</h3><p>打开服务器上的只读/交互式 shell：支持键盘与输入法输入、彩色输出、全屏程序与历史滚动，不离开 DSH 页面。</p></div>
+        <div class="card"><div class="ico">⚿</div><h3>免密 sudo 自动检测</h3><p>没有保存 sudo 密码时自动尝试 sudo -n 做特权巡检，读取防火墙规则与全部监听端口；保存了密码则通过 stdin 使用，从不写进配置或命令行。</p></div>
+        <div class="card"><div class="ico">◐</div><h3>防火墙与端口视图</h3><p>展示防火墙引擎与规则、对外端口与仅本机端口，并给出真实可操作的发现（例如待重启、SSH root 登录、暴露端口）。</p></div>
+        <div class="card"><div class="ico">文</div><h3>8 种界面语言</h3><p>跟随 DSH 语言设置切换：English、简体中文、日本語、Español、Français、Deutsch、Русский、Português。界面字典、插件描述与截图清单都在仓库中可维护。</p></div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="section-head">
+        <p class="kicker">Screenshots</p>
+        <h2>连接一台服务器，只需要一张表单</h2>
+        <p>支持保存前测试连接；sudo 密码可留空使用免密 sudo；备注是选填项。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/server-form.png" alt="Server manager 的添加服务器表单：名称、主机、端口、用户名、认证方式、私钥路径、sudo 密码、备注，以及取消/测试/保存按钮">
+        <figcaption>截图使用演示数据（内网地址为 RFC 5737 文档示例地址）。</figcaption>
+      </figure>
+    </section>
+
+    <section id="quickstart">
+      <div class="split">
+        <div class="section-head">
+          <p class="kicker">Quick start</p>
+          <h2>三步开始</h2>
+          <p>要求 DSH 0.3.0-rc.4+（0.3.x）与本机 ssh 客户端。密码登录另需 sshpass 或 PuTTY plink。</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><strong>安装插件</strong>在 DSH 的「插件 → 添加插件」输入 <code class="inline">dsh-server-manager</code>，或在终端运行 <code class="inline">dsh plugin add dsh-server-manager</code>。</li>
+            <li><strong>保存一台服务器</strong>侧栏进入「服务器管理」→「添加服务器」，填写主机、用户与私钥/密码；可先点「测试」检查连接。</li>
+            <li><strong>巡检，然后管理</strong>点击「打开」查看巡检看板；应用操作、终端操作、AI 对话与子 Agent 的历史都会写入操作留痕。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="section-head">
+        <p class="kicker">Security &amp; license</p>
+        <h2>边界清晰，操作可追溯</h2>
+      </div>
+      <div class="split">
+        <table class="table">
+          <tbody>
+            <tr><th>凭据存放</th><td>SSH 密码与 sudo 密码存入 <strong>DeepSeek Harness 凭据库</strong>，不写入插件配置；配置只保存主机与密钥路径。</td></tr>
+            <tr><th>AI 提案</th><td>模型只能<strong>提出</strong>操作；Host 校验参数与可用动作后展示确认卡片，用户允许才执行。</td></tr>
+            <tr><th>子 Agent 隔离</th><td>server-ops 只暴露 <code class="inline">server_list</code>、<code class="inline">server_inspect</code>、<code class="inline">server_app_action</code>、<code class="inline">server_exec</code>、<code class="inline">server_upload</code>；没有本地 shell/文件工具、没有再次委派、没有 server_confirm。</td></tr>
+            <tr><th>审计</th><td>每次修改写入 <code class="inline">~/.dsh/server-manager/audit.jsonl</code>，按应用/防火墙/系统归类，可追溯来源、授权方式、命令、退出码与输出。</td></tr>
+            <tr><th>社区插件</th><td>非官方 DeepSeek 插件，未经安全审计；只连接你信任的服务器并检查源代码。</td></tr>
+          </tbody>
+        </table>
+        <div class="lic">
+          <p style="margin-top:0"><strong style="color:var(--text)">License: MIT + NO CLAUDE License (MITNC-1.0)</strong></p>
+          <p>以 MIT 风格授权使用、修改、分发与销售，但<strong>明确排除 Anthropic, PBC 及其关联方</strong>（详见仓库 LICENSE 第 2 条）。这是 <em>source-available</em> 许可，不是 OSI 认可的开源许可。无需签署 CLA。</p>
+          <p style="margin-bottom:0"><a href="https://github.com/princeheng778/dsh-server-manager/blob/main/LICENSE">查看 LICENSE ↗</a> · <a href="https://github.com/princeheng778/dsh-server-manager">GitHub ↗</a> · <a href="https://www.npmjs.com/package/dsh-server-manager">npm ↗</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footrow">
+      <span>Server manager for DeepSeek Harness · <a href="https://github.com/princeheng778/dsh-server-manager">princeheng778/dsh-server-manager</a></span>
+      <span>MITNC-1.0 · 社区插件 · 非官方项目</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

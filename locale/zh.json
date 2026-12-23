@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "服务器管理",
-    "description": "在 DeepSeek Harness 侧栏增加「服务器管理」入口。通过 SSH 保存远程服务器、查看健康状态、巡检应用、确认后执行操作、查看操作留痕，并使用 AI 运维对话与受工具白名单约束的服务器运维子 Agent。密码保存在 Harness 凭证库，不写入配置。"
+    "description": "在 DeepSeek Harness 侧栏增加「服务器管理」入口。通过 SSH 保存远程服务器、查看健康状态、巡检应用、确认后执行操作、查看操作留痕，并使用 AI 运维对话与受工具白名单约束的服务器运维子 Agent。密码保存在 Harness 凭证库，不写入配置。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

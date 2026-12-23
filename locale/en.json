@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Server manager",
-    "description": "Adds a Server manager entry to the sidebar of DeepSeek Harness. Save remote servers over SSH, check their health, inspect applications, run confirmed actions, review the operation audit trail, and use AI operations chat plus a guarded server-ops subagent. Passwords stay in the Harness credential store, never in configuration."
+    "description": "Adds a Server manager entry to the sidebar of DeepSeek Harness. Save remote servers over SSH, check their health, inspect applications, run confirmed actions, review the operation audit trail, and use AI operations chat plus a guarded server-ops subagent. Passwords stay in the Harness credential store, never in configuration.",
+    "detail": "docs/DETAIL.md"
   }
 }

@@ -1,8 +1,16 @@
 # Server manager
 
+[![npm version](https://img.shields.io/npm/v/dsh-server-manager.svg)](https://www.npmjs.com/package/dsh-server-manager)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-4f8cff)](https://github.com/deepseek-ai/deepseek-harness)
 
 Adds a **Server manager** entry to the DSH sidebar. The panel saves remote servers, reads their health over SSH, and runs management commands on them.
+
+**Promo page:** [docs/index.html](docs/index.html) (after enabling GitHub Pages: <https://princeheng778.github.io/dsh-server-manager/>) · **English / 中文 / 日本語 / Español / Français / Deutsch / Русский / Português**
+
+![Server manager overview](docs/assets/server-list.png)
+
+![Add server form](docs/assets/server-form.png)
 
 ## Installing
 
