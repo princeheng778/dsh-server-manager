@@ -35,6 +35,8 @@ To translate or improve a locale:
 
 `scripts/i18n-build.mjs` regenerates the `// @i18n:start … // @i18n:end` block in `client.js`; `zh-CN` and `zh-TW` remain aliases of `zh`. Locales without a dictionary fall back to English.
 
+The `server-ops` Agent preset's name and description are authored in Chinese. DSH treats Agent-preset metadata as user-authored text and does not localize it (only the shipped presets in `dsh-agent-preset-registry` are translated), so this card shows the same copy in every interface language.
+
 ## License
 
 **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It grants MIT-style permissions to use, modify, distribute and sell the work, **except** to Anthropic, PBC, its affiliates, and parties acting for them (Section 2 of the license). MITNC-1.0 is a source-available license, not OSI-approved open source. Contributions are accepted under the same license; no CLA is required (see [CONTRIBUTING.md](CONTRIBUTING.md)). This is a community plugin, not an official DeepSeek plugin. It is not security-audited and runs commands on your servers with the credentials you grant it.

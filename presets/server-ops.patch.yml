@@ -13,8 +13,8 @@
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: server-ops
-        name: Server operations
-        description: Inspects saved servers and starts, stops, upgrades, or deploys applications over SSH.
+        name: 服务器运维
+        description: 通过 SSH 巡检已保存的服务器，并对应用执行启动、停止、重启、重载、升级或部署。
         order: 20
         plugins:
           - id: persona

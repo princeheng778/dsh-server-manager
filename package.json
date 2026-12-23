@@ -1,6 +1,6 @@
 {
   "name": "dsh-server-manager",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A DeepSeek Harness plugin: a Server manager panel that connects to remote servers over SSH, reports their health, and runs management commands.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "princeheng778 (https://github.com/princeheng778)",
