@@ -6,7 +6,7 @@
 
 Adds a **Server manager** entry to the DSH sidebar. The panel saves remote servers, reads their health over SSH, and runs management commands on them.
 
-**Promo page:** [docs/index.html](docs/index.html) (after enabling GitHub Pages: <https://princeheng778.github.io/dsh-server-manager/>) · **English / 中文 / 日本語 / Español / Français / Deutsch / Русский / Português**
+**Promo page:** <https://princeheng778.github.io/dsh-server-manager/> · [source](docs/index.html) · **English / 中文 / 日本語 / Español / Français / Deutsch / Русский / Português**
 
 ![Server manager overview](docs/assets/server-list.png)
 
