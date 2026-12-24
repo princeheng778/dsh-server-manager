@@ -125,8 +125,3 @@ The dashboard's chat sends each turn to the profile's default model (`agentDefau
 Disabling or removing the bundle removes the sidebar entry, the panel, the `server_ops` delegation tool, and the `server-ops` preset. Saved configuration, inspection records, and credential records stay in the profile until you delete them.
 
 The bundle also contributes a separately switchable `preset-server-ops` row (shown as **Agent preset definition / Agent 预设定义** in the plugin details). If that row alone is turned off while a built-in preset is selected, new sessions keep working. If `server-ops` is still the saved new-session default, DSH cannot resolve it and reports `agent-preset/not-found: Unknown agent preset: server-ops`; re-enable the row or pick a built-in preset as the new-session default in **Settings → Agent presets**.
-
-
-## More plugins from this repository
-
-- [`packages/dsh-hw-hud`](packages/dsh-hw-hud) — **Hardware HUD**: a category-based CPU/memory/GPU/power monitor for the DSH title bar.

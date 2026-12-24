@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Hardware monitor",
-    "description": "Shows CPU, memory, GPU, power and system summaries as categories in the DSH title bar. Click a category to switch to its details, and see a mini bar trend beside each capsule value: CPU/GPU temperatures, per-core load, VRAM usage and clock, memory clock, power and more. The panel uses DSH typography, colours and surfaces, works in light and dark themes and in Chinese or English. It samples every 2 seconds only while the page is visible, and stays entirely local."
-  }
-}
