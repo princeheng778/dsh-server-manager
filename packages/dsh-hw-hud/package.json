@@ -1,0 +1,58 @@
+{
+  "name": "dsh-hw-hud",
+  "version": "0.1.0",
+  "description": "A DSH-native hardware monitor in the title bar: CPU, memory, GPU, power and system category tabs, each with its own detailed panel.",
+  "type": "module",
+  "license": "MIT",
+  "author": "princeheng778 (https://github.com/princeheng778)",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "hardware",
+    "monitor",
+    "hud"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "screenshots.json",
+    "docs",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "homepage": "https://github.com/princeheng778/dsh-server-manager/tree/main/packages/dsh-hw-hud#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/princeheng778/dsh-server-manager.git",
+    "directory": "packages/dsh-hw-hud"
+  },
+  "bugs": {
+    "url": "https://github.com/princeheng778/dsh-server-manager/issues"
+  }
+}
